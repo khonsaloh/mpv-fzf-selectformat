@@ -1,0 +1,21 @@
+name: Lint
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install linters
+        run: sudo apt-get update && sudo apt-get install -y luajit shellcheck
+      - name: Check Lua syntax
+        run: |
+          for f in *.lua; do
+            luajit -bl "$f" > /dev/null
+          done
+      - name: Check Shell
+        run: shellcheck install.sh
